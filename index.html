@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Fatih Sultan Mehmet AR</title>
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      overflow: hidden; /* Kaydırmayı engelle */
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100vh;
+      display: block;
+    }
+
+    /* Ortala Butonu */
+    .center-btn {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      padding: 20px 36px;
+      background: #1a1a1a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    /* AR Butonu */
+    .ar-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      padding: 20px 36px;
+      background: #000000;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <model-viewer
+    id="viewer"
+    src="Fatih.glb"
+    ar
+    ar-modes="scene-viewer quick-look"
+    ar-placement="floor"
+    ar-scale="auto"
+    camera-controls
+    auto-rotate
+    camera-orbit="0deg 75deg 3m"
+    camera-target="0m 1.2m 0m"
+    field-of-view="30deg"
+    touch-action="pan-y">
+  </model-viewer>
+
+  <!-- Ortala Butonu -->
+  <button class="center-btn" id="centerBtn">
+    🎯 Karakteri Ortala
+  </button>
+
+  <!-- AR Butonu -->
+  <button class="ar-btn" id="arBtn">
+    📷 Kamerada Gör (AR)
+  </button>
+
+  <script>
+    const viewer = document.getElementById('viewer');
+    const centerBtn = document.getElementById('centerBtn');
+    const arBtn = document.getElementById('arBtn');
+
+    // Ortala butonu
+    centerBtn.addEventListener('click', () => {
+      viewer.cameraOrbit = '0deg 75deg 3m';
+      viewer.cameraTarget = '0m 1.2m 0m';
+      viewer.fieldOfView = '30deg';
+    });
+
+    // AR butonu
+    arBtn.addEventListener('click', () => {
+      viewer.activateAR();
+    });
+  </script>
+
+</body>
+</html>
